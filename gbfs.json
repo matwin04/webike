@@ -1,19 +1,98 @@
 {
+  "veo": {
+    "id": "veo",
+    "name": "Veo",
+    "color": "#00bfff",
+    "base": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs",
+    "system_id": "veo_xla",
+    "location": "Los Angeles, CA",
+    "country_code": "US",
+    "url": "https://www.veoride.com",
+    "auto_discovery_url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs",
+    "supported_versions": "2.3",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "xla"
+  },
   "bird": {
-    "id": "BirdLA",
-    "name": "Bird LA",
-    "gbfs_url": "https://mds.bird.co/gbfs/v2/public/los-angeles/free_bike_status.json"
+    "id": "bird",
+    "name": "Bird",
+    "color": "#00476a",
+    "base": "https://mds.bird.co/gbfs/v2/public/los-angeles/gbfs.json",
+    "system_id": "bird_los_angeles",
+    "location": "Los Angeles, CA",
+    "country_code": "US",
+    "url": "https://www.bird.co",
+    "auto_discovery_url": "https://mds.bird.co/gbfs/v2/public/los-angeles/gbfs.json",
+    "supported_versions": "2.0",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "los-angeles"
+  },
+  "spin": {
+    "id": "spin",
+    "name": "Spin",
+    "color": "#ffA500",
+    "base": "https://mds.bird.co/gbfs/v2/public/provider/spin/los_angeles/gbfs.json",
+    "system_id": "spin_los_angeles",
+    "location": "Los Angeles, CA",
+    "country_code": "US",
+    "url": "https://www.spin.app",
+    "auto_discovery_url": "https://mds.bird.co/gbfs/v2/public/provider/spin/los_angeles/gbfs.json",
+    "supported_versions": "2.0",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "los_angeles"
+  },
+  "sflime": {
+    "id": "sflime",
+    "name": "LIME",
+    "color": "#00bfff",
+    "base": "https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json",
+    "system_id": "lime_san_francisco",
+    "location": "San Francisco, CA",
+    "country_code": "US",
+    "url": "https://www.li.me",
+    "auto_discovery_url": "https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json",
+    "supported_versions": "2.2",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "san_francisco"
   },
   "metro": {
+    "id": "metro",
     "name": "Metro Bike Share",
-    "url": "https://gbfs.bcycle.com/bcycle_lametro/free_bike_status.json"
+    "color": "#e4002b",
+    "base": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
+    "system_id": "bcycle_lametro",
+    "location": "Los Angeles, CA",
+    "country_code": "US",
+    "url": "https://bikeshare.metro.net",
+    "auto_discovery_url": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
+    "supported_versions": "1.1",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "lametro"
   },
-  "veo": {
-    "name": "Veo LA",
-    "url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs"
-  },
-  "sflime":{
-    "name":"LIME",
-    "url":"https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json"
+  "lbbikeshare": {
+    "id": "lbbikeshare",
+    "name": "Long Beach Bike Share",
+    "color": "#ffA400",
+    "base": "https://www.longbeachbikeshare.com/opendata/gbfs.json",
+    "system_id": "long_beach_bikeshare",
+    "location": "Long Beach, CA",
+    "country_code": "US",
+    "url": "https://www.longbeachbikeshare.com",
+    "auto_discovery_url": "https://www.longbeachbikeshare.com/opendata/gbfs.json",
+    "supported_versions": "1.0",
+    "authentication_info_url": null,
+    "authentication_type": "none",
+    "authentication_parameter_name": null,
+    "metro_code": "long_beach"
   }
 }
