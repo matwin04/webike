@@ -1,98 +1,110 @@
 {
   "veo": {
     "id": "veo",
-    "name": "Veo",
-    "color": "#00bfff",
+    "name": "Veo LA/Santa Monica",
     "base": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs",
-    "system_id": "veo_xla",
-    "location": "Los Angeles, CA",
-    "country_code": "US",
-    "url": "https://www.veoride.com",
-    "auto_discovery_url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs",
-    "supported_versions": "2.3",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "xla"
+    "color": "#0EA5A0"
+  },
+  "veo_bay": {
+    "id": "veo_bay",
+    "name": "Veo Oakland/Berkeley/Emeryville",
+    "base": "https://cluster-prod.veoride.com/api/shares/name/xeb/gbfs",
+    "color": "#4FBFB6"
+  },
+  "lime_sf": {
+    "id": "lime_sf",
+    "name": "Lime San Francisco",
+    "base": "https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json",
+    "color": "#6FB92C"
+  },
+  "lime_oakland": {
+    "id": "lime_oakland",
+    "name": "Lime Oakland",
+    "base": "https://data.lime.bike/api/partners/v2/gbfs/oakland/gbfs.json",
+    "color": "#8FD84C"
+  },
+  "lime_sanjose": {
+    "id": "lime_sanjose",
+    "name": "Lime San Jose",
+    "base": "https://data.lime.bike/api/partners/v2/gbfs/san_jose/gbfs.json",
+    "color": "#4E8C1D"
   },
   "bird": {
     "id": "bird",
-    "name": "Bird",
-    "color": "#00476a",
+    "name": "Bird Los Angeles",
     "base": "https://mds.bird.co/gbfs/v2/public/los-angeles/gbfs.json",
-    "system_id": "bird_los_angeles",
-    "location": "Los Angeles, CA",
-    "country_code": "US",
-    "url": "https://www.bird.co",
-    "auto_discovery_url": "https://mds.bird.co/gbfs/v2/public/los-angeles/gbfs.json",
-    "supported_versions": "2.0",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "los-angeles"
+    "color": "#16324F"
+  },
+  "bird_culver": {
+    "id": "bird_culver",
+    "name": "Bird Culver City",
+    "base": "https://mds.bird.co/gbfs/v2/public/culver-city/gbfs.json",
+    "color": "#2A4A6B"
   },
   "spin": {
     "id": "spin",
-    "name": "Spin",
-    "color": "#ffA500",
+    "name": "Spin Los Angeles",
     "base": "https://mds.bird.co/gbfs/v2/public/provider/spin/los_angeles/gbfs.json",
-    "system_id": "spin_los_angeles",
-    "location": "Los Angeles, CA",
-    "country_code": "US",
-    "url": "https://www.spin.app",
-    "auto_discovery_url": "https://mds.bird.co/gbfs/v2/public/provider/spin/los_angeles/gbfs.json",
-    "supported_versions": "2.0",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "los_angeles"
+    "color": "#E8590C"
   },
-  "sflime": {
-    "id": "sflime",
-    "name": "LIME",
-    "color": "#00bfff",
-    "base": "https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json",
-    "system_id": "lime_san_francisco",
-    "location": "San Francisco, CA",
-    "country_code": "US",
-    "url": "https://www.li.me",
-    "auto_discovery_url": "https://data.lime.bike/api/partners/v2/gbfs/san_francisco/gbfs.json",
-    "supported_versions": "2.2",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "san_francisco"
+  "spin_sf": {
+    "id": "spin_sf",
+    "name": "Spin San Francisco",
+    "base": "https://mds.bird.co/gbfs/v2/public/provider/spin/san_francisco/gbfs.json",
+    "color": "#F2793A"
   },
-  "metro": {
-    "id": "metro",
-    "name": "Metro Bike Share",
-    "color": "#e4002b",
-    "base": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
-    "system_id": "bcycle_lametro",
-    "location": "Los Angeles, CA",
-    "country_code": "US",
-    "url": "https://bikeshare.metro.net",
-    "auto_discovery_url": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
-    "supported_versions": "1.1",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "lametro"
+  "spin_sandiego": {
+    "id": "spin_sandiego",
+    "name": "Spin San Diego",
+    "base": "https://mds.bird.co/gbfs/v2/public/provider/spin/san_diego/gbfs.json",
+    "color": "#C94A0A"
+  },
+  "spin_santamonica": {
+    "id": "spin_santamonica",
+    "name": "Spin Santa Monica",
+    "base": "https://mds.bird.co/gbfs/v2/public/provider/spin/santa_monica/gbfs.json",
+    "color": "#FF8C4D"
   },
   "lbbikeshare": {
     "id": "lbbikeshare",
-    "name": "Long Beach Bike Share",
-    "color": "#ffA400",
+    "name": "Long Beach Bikeshare",
     "base": "https://www.longbeachbikeshare.com/opendata/gbfs.json",
-    "system_id": "long_beach_bikeshare",
-    "location": "Long Beach, CA",
-    "country_code": "US",
-    "url": "https://www.longbeachbikeshare.com",
-    "auto_discovery_url": "https://www.longbeachbikeshare.com/opendata/gbfs.json",
-    "supported_versions": "1.0",
-    "authentication_info_url": null,
-    "authentication_type": "none",
-    "authentication_parameter_name": null,
-    "metro_code": "long_beach"
+    "color": "#C98A00"
+  },
+  "baywheels": {
+    "id": "baywheels",
+    "name": "Bay Wheels (SF Bay Area)",
+    "base": "https://gbfs.baywheels.com/gbfs/2.3/gbfs.json",
+    "color": "#E4002B"
+  },
+  "metro_bike_la": {
+    "id": "metro_bike_la",
+    "name": "LA Metro Bike Share",
+    "base": "https://gbfs.bcycle.com/bcycle_lametro/gbfs.json",
+    "color": "#EF3E42"
+  },
+  "santabarbara_bcycle": {
+    "id": "santabarbara_bcycle",
+    "name": "Santa Barbara BCycle",
+    "base": "https://gbfs.bcycle.com/bcycle_santabarbara/gbfs.json",
+    "color": "#F5A623"
+  },
+  "santacruz_bcycle": {
+    "id": "santacruz_bcycle",
+    "name": "Santa Cruz BCycle",
+    "base": "https://gbfs.bcycle.com/bcycle_santacruz/gbfs.json",
+    "color": "#D46A1F"
+  },
+  "truckee_bcycle": {
+    "id": "truckee_bcycle",
+    "name": "Truckee BCycle",
+    "base": "https://gbfs.bcycle.com/bcycle_truckee/gbfs.json",
+    "color": "#5B8C5A"
+  },
+  "redding_bikeshare": {
+    "id": "redding_bikeshare",
+    "name": "Redding Bikeshare",
+    "base": "https://gbfs.bcycle.com/bcycle_redding/gbfs.json",
+    "color": "#8C7853"
   }
 }
