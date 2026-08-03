@@ -12,6 +12,50 @@ async function loadSourcesList() {
     const sources = await res.json();
     return sources?.sources || sources;
 }
+function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+}
+
+function buildPopupHTML(props, sourceId, sourceColor) {
+    const isStation = props.form_factor === "station";
+    const form = props.form_factor ? String(props.form_factor).replace(/_/g, " ") : "vehicle";
+    const propulsion = props.propulsion_type ? String(props.propulsion_type).replace(/_/g, " ") : "";
+    const meta = propulsion ? `${form} · ${propulsion}` : form;
+
+    const gaugeSection = props.gauge_pct != null
+        ? `<div class="popup-range">
+             <div class="range-bar">
+               <div class="range-track"><div class="range-fill" style="width:${props.gauge_pct}%;background:${props.gauge_color || "#8CA0B3"}"></div></div>
+               <span class="range-label">${escapeHTML(props.gauge_label ?? "?")}</span>
+             </div>
+           </div>`
+        : `<div class="popup-range"><span class="range-label">${isStation ? "No availability data" : "Range unknown"}</span></div>`;
+
+    const flags = isStation
+        ? [props.disabled ? '<span class="flag flag-warn">Not renting</span>' : '<span class="flag flag-ok">Renting</span>'].join("")
+        : [
+            props.reserved ? '<span class="flag flag-warn">Reserved</span>' : "",
+            props.disabled ? '<span class="flag flag-warn">Disabled</span>' : "",
+            (!props.reserved && !props.disabled) ? '<span class="flag flag-ok">Available</span>' : ""
+          ].join("");
+
+    return `
+    <div class="popup-card">
+        <div class="popup-head">
+            <span class="popup-swatch" style="background:${sourceColor || "#8CA0B3"}"></span>
+            <span class="popup-source">${escapeHTML(props.source ?? sourceId)}</span>
+        </div>
+        <div class="popup-body">
+            <div class="popup-id">${escapeHTML(props.bike_id ?? "Unknown ID")}</div>
+            <div class="popup-meta">${escapeHTML(meta)}</div>
+            ${gaugeSection}
+            <div class="popup-flags">${flags}</div>
+        </div>
+    </div>`;
+}
+
 function addBikeSourceAndLayer(source) {
     const sourceId = source.id;               // "veo", "bird", etc.
     const mapSourceId = `bikes-${sourceId}`;  // MapLibre source name
@@ -42,18 +86,24 @@ function addBikeSourceAndLayer(source) {
         const props = e.features?.[0]?.properties || {};
         new maplibregl.Popup()
             .setLngLat(e.lngLat)
-            .setHTML(`
-        <strong>Source:</strong> ${props.source ?? sourceId}<br>
-        <strong>Bike ID:</strong> ${props.bike_id ?? ""}<br>
-        <strong>Reserved:</strong> ${props.reserved ?? ""}<br>
-        <strong>Disabled:</strong> ${props.disabled ?? ""}<br>
-        <strong>Range:</strong> ${props.range ?? ""}<br></br>
-      `)
+            .setHTML(buildPopupHTML(props, sourceId, source.color))
             .addTo(map);
     });
 
     map.on("mouseenter", layerId, () => (map.getCanvas().style.cursor = "pointer"));
     map.on("mouseleave", layerId, () => (map.getCanvas().style.cursor = ""));
+}
+
+function renderLegend(list) {
+    const grid = document.getElementById("legend-grid");
+    if (!grid) return;
+    grid.innerHTML = list.map(source => `
+        <div class="legend-cell">
+            <span class="legend-swatch" style="background:${source.color || "#8CA0B3"}"></span>
+            <span class="legend-name">${source.name || source.id}</span>
+            <span class="legend-status">GBFS</span>
+        </div>
+    `).join("");
 }
 
 map.on("load", async () => {
@@ -62,6 +112,8 @@ map.on("load", async () => {
 
     // ✅ Works for your object-shaped sources.json
     const list = Array.isArray(sources) ? sources : Object.values(sources);
+
+    renderLegend(list);
 
     for (const source of list) {
         addBikeSourceAndLayer(source);
