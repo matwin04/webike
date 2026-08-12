@@ -3,7 +3,25 @@
     "id": "veo",
     "name": "Veo LA/Santa Monica",
     "base": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs",
-    "color": "#0EA5A0"
+    "color": "#0EA5A0",
+    "feeds":[
+      {
+        "name": "system_information",
+        "url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs/system_information"
+      },
+      {
+        "name": "free_bike_status",
+        "url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs/free_bike_status"
+      },
+      {
+        "name": "vehicle_types",
+        "url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs/vehicle_types"
+      },
+      {
+        "name": "system_pricing_plans",
+        "url": "https://cluster-prod.veoride.com/api/shares/name/xla/gbfs/system_pricing_plans"
+      }
+           ]
   },
   "veo_bay": {
     "id": "veo_bay",

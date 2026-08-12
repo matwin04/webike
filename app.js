@@ -1,4 +1,3 @@
-
 import express from "express";
 import path from "path";
 import dotenv from "dotenv";
@@ -32,10 +31,23 @@ app.get("/", async (req, res) => {
     res.render("index");
 });
 app.get("/bikes/:sourceId", async (req, res) => {
-    const data = await bikes.getFreeBikeStatus(req.params.sourceId);
-    const stations = data?.data?.bikes || [];
-    console.log(stations); // Now logs array of bikes
-    res.render("stations", { stations });
+    try {
+        const data = await bikes.getFreeBikeStatus(req.params.sourceId);
+        const stations = (data?.features || []).map(f => f.properties);
+        res.render("stations", { stations, sourceId: req.params.sourceId });
+    } catch (err) {
+        console.error(err);
+        res.status(500).render("stations", { stations: [], sourceId: req.params.sourceId, error: err.message });
+    }
+});
+app.get("/stations", async (req, res) => {
+    res.render("stations", { stations: [] });
+});
+app.get("/sources", (req, res) => {
+    const filePath = path.join(__dirname, "public", "sources.json");
+    const json = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+    const sources = Object.entries(json).map(([key, s]) => ({ key, ...s }));
+    res.render("sources", { sources });
 });
 app.get("/api/bikes/:sourceId", async (req, res) => {
     const sourceId =  req.params.sourceId;

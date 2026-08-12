@@ -12,7 +12,7 @@ function pickFeeds(discovery) {
     const firstLang = Object.keys(data)[0];
     return data[firstLang]?.feeds || null;
 }
-
+//export async function getFeeds(sourceid);
 export async function getFreeBikeStatus(sourceId) {
     const sources = await loadSourcesList();
     console.log(sources);
