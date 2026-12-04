@@ -1,10 +1,38 @@
+const PRIMARY_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
+
+// Plain OpenStreetMap raster tiles, used if the vector basemap style can't be fetched.
+const FALLBACK_STYLE = {
+    version: 8,
+    sources: {
+        osm: {
+            type: "raster",
+            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    },
+    layers: [{ id: "osm", type: "raster", source: "osm" }]
+};
+
 const map = new maplibregl.Map({
     container: "map",
-    style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+    style: PRIMARY_STYLE,
     center: [-118.25, 34.05],
     zoom: 12
 });
 map.addControl(new maplibregl.NavigationControl());
+
+let usingFallbackStyle = false;
+map.on("error", (e) => {
+    console.error("Map error:", e?.error || e);
+    // If the basemap style itself never loaded, swap to the fallback so the map still renders.
+    if (!usingFallbackStyle && !map.isStyleLoaded() && !map.loaded()) {
+        usingFallbackStyle = true;
+        console.warn("Basemap style failed to load, switching to OpenStreetMap tiles.");
+        map.setStyle(FALLBACK_STYLE);
+    }
+});
 
 async function loadSourcesList() {
     const res = await fetch("/api/sources");
@@ -107,7 +135,13 @@ function renderLegend(list) {
 }
 
 map.on("load", async () => {
-    const sources = await loadSourcesList();
+    let sources;
+    try {
+        sources = await loadSourcesList();
+    } catch (err) {
+        console.error(err);
+        return;
+    }
     console.log("Loaded sources:", sources);
 
     // ✅ Works for your object-shaped sources.json

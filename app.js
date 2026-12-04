@@ -7,6 +7,7 @@ import * as bikes from "./bikes.js";
 import sources from "./sources.js";
 import { readFile } from "node:fs/promises";
 import * as fs from "node:fs";
+import { createRequire } from "node:module";
 
 dotenv.config();
 
@@ -26,6 +27,12 @@ app.set("views", VIEWS_DIR);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/public", express.static(path.join(__dirname, "public")));
+
+// Serve MapLibre from the installed npm package instead of a third-party CDN,
+// so the map doesn't break when the CDN is down or resolves a different version.
+const require = createRequire(import.meta.url);
+const MAPLIBRE_DIST = path.dirname(require.resolve("maplibre-gl/dist/maplibre-gl.js"));
+app.use("/vendor/maplibre-gl", express.static(MAPLIBRE_DIST));
 
 app.get("/", async (req, res) => {
     res.render("index");
